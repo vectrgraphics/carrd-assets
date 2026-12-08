@@ -24,18 +24,23 @@
   else window.addEventListener('load', preloadGallery, { once: true });
 })();
 
-// Display the featured artwork above the video on the Carrd homepage.
+// Display the featured video above the existing video on the Carrd homepage.
 (() => {
   function showArtwork() {
     const video = document.querySelector('iframe[title="vectr.graphics video artwork"]');
     if (!video || document.getElementById('the-critical-line')) return;
-    const artwork = document.createElement('img');
+    const artwork = document.createElement('video');
     artwork.id = 'the-critical-line';
-    artwork.alt = 'The Critical Line — abstract artwork by vectr.graphics';
-    artwork.width = 1152;
-    artwork.height = 2048;
-    artwork.style.cssText = 'display:block;width:min(100%,512px);height:auto;margin:36px auto';
-    artwork.src = 'https://vectrgraphics.github.io/carrd-assets/the-critical-line.svg';
+    artwork.setAttribute('aria-label', 'Featured video artwork by vectr.graphics');
+    artwork.controls = true;
+    artwork.muted = true;
+    artwork.loop = true;
+    artwork.playsInline = true;
+    artwork.preload = 'metadata';
+    artwork.width = 1080;
+    artwork.height = 1920;
+    artwork.style.cssText = 'display:block;width:min(100%,512px);height:auto;aspect-ratio:9/16;margin:36px auto';
+    artwork.src = 'https://vectrgraphics.github.io/carrd-assets/video/ai_video3.mp4';
     video.parentElement.before(artwork);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showArtwork, { once: true });
